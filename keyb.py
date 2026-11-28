@@ -13,7 +13,8 @@ def create_menu(language):
         keyboard=[
             [KeyboardButton(text=texts[language]["menu"]["install_guide"])],
             [KeyboardButton(text=texts[language]["menu"]["manuals"])],
-            [KeyboardButton(text=texts[language]["menu"]["videos"])]
+            [KeyboardButton(text=texts[language]["menu"]["videos"])],
+            [KeyboardButton(text=texts[language]["menu"]["qualification"])]
         ],
         resize_keyboard=True
     )
@@ -36,3 +37,4 @@ def create_question(language):
     ],
 )
     return question
+s

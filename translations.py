@@ -5,7 +5,8 @@ texts = {
             "manuals": "📖 Мануалы",
             "videos": "📽️ ВидеоГайды",
             "no_channel": "Не хочу добавляться в канал!",
-            "add_channel": "Хочу добавится в канал!"
+            "add_channel": "Хочу добавится в канал!",
+            "qualification": "Пройти квалификацию"
         },
         "welcome": "Привет,Я ваш бот,который может помочь тебе в изучении git и github.\n Выберите язык,на котором вы хотите общаться",
 
@@ -22,7 +23,11 @@ texts = {
     " Это Видео очень подробно объясняет главное, что нужно знать о Git и GitHub.",
         "question": "Хотите присоединится к нашему каналу?",
         "add_channel": "Отлично! Добро пожаловать в наш канал!",
-        "no_channel": "Хорошо! Вы всегда можете присоеденится позже."
+        "no_channel": "Хорошо! Вы всегда можете присоеденится позже.",
+        "email": "Введите ваш email",
+        "level": "Введите ваш уровень владения Git",
+        "projects": "Введите количество проектов, в которых вы участвовали",
+        "end": "Спасибо за прохождение квалификации! Вы можете присоединится к нашему каналу!"
     },
     "en": {
         "menu": {
@@ -30,7 +35,8 @@ texts = {
             "manuals": "📖 Manuals",
             "videos": "📽️ Videos",
             "no_channel": "I don't want to join the channel!",
-            "add_channel": "I want to join the channel!"
+            "add_channel": "I want to join the channel!",
+            "qualification": "Take the qualification test"
         },
         "welcome": "Hello, I am your bot that can help you learn git and github.\n Please choose the language you want to communicate in",
 
@@ -47,6 +53,10 @@ texts = {
     " This video explains, in great detail, the most important things you need to know about Git and GitHub.",\
         "question": "Do you want to join our channel?",
         "add_channel": "Great! Welcome to our channel!",
-        "no_channel": "Okay! You can always join later."
+        "no_channel": "Okay! You can always join later.",
+        "email": "Enter your email",
+        "level": "Enter your level of Git proficiency",
+        "projects": "Enter the number of projects you have participated in",
+        "end": "Thank you for taking the qualification test! You can join our channel!"
     }
 }

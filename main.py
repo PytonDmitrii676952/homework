@@ -5,6 +5,9 @@ from aiogram.client.default import DefaultBotProperties
 from aiogram.types import Message,CallbackQuery
 from aiogram.filters import Command
 from aiogram import F
+from aiogram.fsm.state import State, StatesGroup
+from aiogram.fsm.context import FSMContext
+from aiogram.fsm.storage.memory import MemoryStorage
 from keyb import create_menu,keyb,create_question
 from translations import texts
 import logging
@@ -16,11 +19,11 @@ bot = Bot(
     token = '9130229374:AAHDMIh9lSBEzAH2r6_tSRyzLtgOm-LyNSg',
     default = DefaultBotProperties(parse_mode = ParseMode.HTML)
 )
-dp = Dispatcher()
+dp = Dispatcher(storage=MemoryStorage())
 user_language = {}
 
 @dp.message(Command("start"))
-async def echo(message: Message):   
+async def echo(message: Message):
     user_language[message.from_user.id] = "ru"
     await message.answer("Enter the language you want to communicate in:", reply_markup=keyb)
 
@@ -49,7 +52,44 @@ async def no_channel(callback: CallbackQuery):
     await callback.message.answer(
         texts[language]["no_channel"]
     )
-
+class qualification(StatesGroup):
+    email = State()
+    level = State()
+    projects = State()
+@dp.message(F.text.in_([
+    "Пройти квалификацию",
+    "Take the qualification test"
+]))
+async def start_qualification(message: Message, state: FSMContext):
+    language = user_language.get(message.from_user.id, "ru")
+    await message.answer(
+        texts[language]["email"]
+    )
+    await state.set_state(qualification.email)
+@dp.message(qualification.email)
+async def process_email(message: Message, state: FSMContext):
+    language = user_language.get(message.from_user.id, "ru")
+    await message.answer(
+        texts[language]["level"]
+    )
+    await state.set_state(qualification.level)
+@dp.message(qualification.level)
+async def process_level(message: Message, state: FSMContext):
+    language = user_language.get(message.from_user.id, "ru")
+    await message.answer(
+        texts[language]["projects"]
+    )
+    await state.set_state(qualification.projects)
+@dp.message(qualification.projects)
+async def name_FSM(message: Message, state: FSMContext):    
+    language = user_language.get(message.from_user.id, "ru")
+    await state.update_data(projects=message.text)
+    data = await state.get_data()
+    print(data)
+    await message.answer(
+        texts[language]["end"]
+    )
+    await state.clear()
 @dp.message(F.text == "🇷🇺RU")
 async def russian(message: Message):
     user_language[message.from_user.id] = "ru"
@@ -89,7 +129,6 @@ async def show_videos(message: Message):
     await message.answer(
         texts[language]["videos"]
     )
-
 async def main():
     await dp.start_polling(bot)
 
