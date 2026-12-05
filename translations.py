@@ -24,10 +24,13 @@ texts = {
         "question": "Хотите присоединится к нашему каналу?",
         "add_channel": "Отлично! Добро пожаловать в наш канал!",
         "no_channel": "Хорошо! Вы всегда можете присоеденится позже.",
-        "email": "Введите ваш email",
-        "level": "Введите ваш уровень владения Git",
-        "projects": "Введите количество проектов, в которых вы участвовали",
-        "end": "Спасибо за прохождение квалификации! Вы можете присоединится к нашему каналу!"
+        "registration": {
+            "email": "Введите ваш email",
+            "level": "Введите ваш уровень владения Git",
+            "projects": "Введите количество проектов, в которых вы участвовали",
+            "end": "Спасибо за прохождение квалификации! Вы можете присоединится к нашему каналу!" ,
+            "email_format": "Неверный формат email. Пожалуйста, введите корректный email."
+        },
     },
     "en": {
         "menu": {
@@ -54,9 +57,13 @@ texts = {
         "question": "Do you want to join our channel?",
         "add_channel": "Great! Welcome to our channel!",
         "no_channel": "Okay! You can always join later.",
-        "email": "Enter your email",
-        "level": "Enter your level of Git proficiency",
-        "projects": "Enter the number of projects you have participated in",
-        "end": "Thank you for taking the qualification test! You can join our channel!"
+    "registration":{
+            "email": "Enter your email",
+            "level": "Enter your level of Git proficiency",
+            "projects": "Enter the number of projects you have participated in",
+             "end": "Thank you for taking the qualification test! You can join our channel!",
+             "email_format": "Invalid email format. Please enter a valid email address."
+        },
+        
     }
 }

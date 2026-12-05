@@ -37,4 +37,3 @@ def create_question(language):
     ],
 )
     return question
-s

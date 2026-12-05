@@ -12,6 +12,7 @@ from keyb import create_menu,keyb,create_question
 from translations import texts
 import logging
 import asyncio
+import re
 logging.basicConfig(level=logging.INFO)
 logging.info("Bot started")
 
@@ -63,25 +64,32 @@ class qualification(StatesGroup):
 async def start_qualification(message: Message, state: FSMContext):
     language = user_language.get(message.from_user.id, "ru")
     await message.answer(
-        texts[language]["email"]
+        texts[language]["registration"]["email"]
     )
+    pattern = r'\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b'
+    if not re.match(pattern, message.text):
+        print(re.match(pattern, message.text))
+        await message.answer(texts[language]["registration"]["email_format"])
+        return
+    else:
+        await state.update_data(email=message.text)
     await state.set_state(qualification.email)
 @dp.message(qualification.email)
 async def process_email(message: Message, state: FSMContext):
     language = user_language.get(message.from_user.id, "ru")
     await message.answer(
-        texts[language]["level"]
+        texts[language]["registration"]["level"]
     )
     await state.set_state(qualification.level)
 @dp.message(qualification.level)
 async def process_level(message: Message, state: FSMContext):
     language = user_language.get(message.from_user.id, "ru")
     await message.answer(
-        texts[language]["projects"]
+        texts[language]["registration"]["projects"]
     )
     await state.set_state(qualification.projects)
 @dp.message(qualification.projects)
-async def name_FSM(message: Message, state: FSMContext):    
+async def process_projects(message: Message, state: FSMContext):    
     language = user_language.get(message.from_user.id, "ru")
     await state.update_data(projects=message.text)
     data = await state.get_data()
