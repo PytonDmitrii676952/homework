@@ -25,6 +25,7 @@ texts = {
         "add_channel": "Отлично! Добро пожаловать в наш канал!",
         "no_channel": "Хорошо! Вы всегда можете присоеденится позже.",
         "registration": {
+            "start": "Давайте начнем квалификацию! Пожалуйста, введите ваш email.",
             "email": "Введите ваш email",
             "level": "Введите ваш уровень владения Git",
             "projects": "Введите количество проектов, в которых вы участвовали",
@@ -58,6 +59,7 @@ texts = {
         "add_channel": "Great! Welcome to our channel!",
         "no_channel": "Okay! You can always join later.",
     "registration":{
+            "start": "Let's start the qualification test! Please enter your email address.",
             "email": "Enter your email",
             "level": "Enter your level of Git proficiency",
             "projects": "Enter the number of projects you have participated in",

@@ -10,6 +10,7 @@ from aiogram.fsm.context import FSMContext
 from aiogram.fsm.storage.memory import MemoryStorage
 from keyb import create_menu,keyb,create_question
 from translations import texts
+from db import create_table, save_application
 import logging
 import asyncio
 import re
@@ -64,26 +65,31 @@ class qualification(StatesGroup):
 async def start_qualification(message: Message, state: FSMContext):
     language = user_language.get(message.from_user.id, "ru")
     await message.answer(
-        texts[language]["registration"]["email"]
+        texts[language]["registration"]["start"]
     )
-    pattern = r'\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b'
-    if not re.match(pattern, message.text):
-        print(re.match(pattern, message.text))
-        await message.answer(texts[language]["registration"]["email_format"])
-        return
-    else:
-        await state.update_data(email=message.text)
     await state.set_state(qualification.email)
+
 @dp.message(qualification.email)
 async def process_email(message: Message, state: FSMContext):
     language = user_language.get(message.from_user.id, "ru")
+    # await message.answer(
+    #             texts[language]["registration"]["email"]
+    #     )
+    email = message.text.strip()
+    pattern = r'\b[a-zA-Z0-9._]+@[a-zA-Z0-9]+\.[a-zA-Z]+\b'
+    if not re.fullmatch(pattern, email):
+            await message.answer(texts[language]["registration"]["email_format"])
+            return
+    await state.update_data(email=message.text)
     await message.answer(
         texts[language]["registration"]["level"]
     )
     await state.set_state(qualification.level)
+
 @dp.message(qualification.level)
 async def process_level(message: Message, state: FSMContext):
     language = user_language.get(message.from_user.id, "ru")
+    await state.update_data(level=message.text)
     await message.answer(
         texts[language]["registration"]["projects"]
     )
@@ -93,9 +99,15 @@ async def process_projects(message: Message, state: FSMContext):
     language = user_language.get(message.from_user.id, "ru")
     await state.update_data(projects=message.text)
     data = await state.get_data()
+    save_application(
+        telegram_id=message.from_user.id,
+        email=data["email"],
+        level=data["level"],
+        projects=int(data["projects"])
+    )
     print(data)
     await message.answer(
-        texts[language]["end"]
+        texts[language]["registration"]["end"]
     )
     await state.clear()
 @dp.message(F.text == "🇷🇺RU")
@@ -138,6 +150,7 @@ async def show_videos(message: Message):
         texts[language]["videos"]
     )
 async def main():
+    create_table()
     await dp.start_polling(bot)
 
 if __name__=="__main__":
